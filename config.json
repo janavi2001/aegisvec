@@ -1,0 +1,31 @@
+{
+  "storage": {
+    "data_dir": "./data",
+    "wal_dir": "./wal",
+    "segment_size_mb": 128,
+    "memtable_size_mb": 64,
+    "fsync_policy": {
+      "Interval": 100
+    }
+  },
+  "indexing": {
+    "hnsw_m": 16,
+    "hnsw_ef_construction": 200,
+    "hnsw_ef_search": 100,
+    "enable_quantization": false
+  },
+  "query": {
+    "default_top_k": 10,
+    "max_top_k": 1000,
+    "enable_laqe": true,
+    "query_timeout_ms": 5000
+  },
+  "replication": {
+    "enabled": false,
+    "replication_factor": 3,
+    "raft_heartbeat_ms": 100,
+    "raft_election_timeout_ms": 1000
+  },
+  "server_address": "127.0.0.1:50051",
+  "metrics_port": 9090
+}

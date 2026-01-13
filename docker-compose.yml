@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  aegisvec:
+    build: .
+    ports:
+      - "50051:50051"
+      - "9090:9090"
+    volumes:
+      - aegisvec-data:/app/data
+      - aegisvec-wal:/app/wal
+    environment:
+      - RUST_LOG=info,aegisvec=debug
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9091:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    restart: unless-stopped
+
+volumes:
+  aegisvec-data:
+  aegisvec-wal:
+  prometheus-data:
+  grafana-data:

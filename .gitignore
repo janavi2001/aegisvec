@@ -1,0 +1,55 @@
+# Rust
+/target/
+**/*.rs.bk
+*.pdb
+Cargo.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build artifacts
+/dist/
+/build/
+
+# Testing
+/coverage/
+*.profraw
+*.profdata
+
+# Data directories
+/data/
+/logs/
+*.wal
+*.segment
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Docker
+*.log
+
+# Kubernetes
+*.secret.yaml
+
+# Telemetry
+telemetry.db
+*.parquet
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride

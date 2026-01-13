@@ -1,0 +1,135 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aegisvec
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aegisvec-config
+  namespace: aegisvec
+data:
+  config.json: |
+    {
+      "storage": {
+        "data_dir": "/data",
+        "wal_dir": "/wal",
+        "segment_size_mb": 128,
+        "memtable_size_mb": 64,
+        "fsync_policy": {"Interval": 100}
+      },
+      "indexing": {
+        "hnsw_m": 16,
+        "hnsw_ef_construction": 200,
+        "hnsw_ef_search": 100,
+        "enable_quantization": false
+      },
+      "query": {
+        "default_top_k": 10,
+        "max_top_k": 1000,
+        "enable_laqe": true,
+        "query_timeout_ms": 5000
+      },
+      "replication": {
+        "enabled": false,
+        "replication_factor": 3,
+        "raft_heartbeat_ms": 100,
+        "raft_election_timeout_ms": 1000
+      },
+      "server_address": "0.0.0.0:50051",
+      "metrics_port": 9090
+    }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: aegisvec
+  namespace: aegisvec
+spec:
+  serviceName: aegisvec
+  replicas: 3
+  selector:
+    matchLabels:
+      app: aegisvec
+  template:
+    metadata:
+      labels:
+        app: aegisvec
+    spec:
+      containers:
+      - name: aegisvec
+        image: aegisvec:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 50051
+          name: grpc
+        - containerPort: 9090
+          name: metrics
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: wal
+          mountPath: /wal
+        - name: config
+          mountPath: /app/config.json
+          subPath: config.json
+        env:
+        - name: RUST_LOG
+          value: "info,aegisvec=debug"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "2000m"
+      volumes:
+      - name: config
+        configMap:
+          name: aegisvec-config
+  volumeClaimTemplates:
+  - metadata:
+      name: data
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      resources:
+        requests:
+          storage: 10Gi
+  - metadata:
+      name: wal
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      resources:
+        requests:
+          storage: 5Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aegisvec
+  namespace: aegisvec
+spec:
+  selector:
+    app: aegisvec
+  ports:
+  - name: grpc
+    port: 50051
+    targetPort: 50051
+  - name: metrics
+    port: 9090
+    targetPort: 9090
+  clusterIP: None
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aegisvec-lb
+  namespace: aegisvec
+spec:
+  type: LoadBalancer
+  selector:
+    app: aegisvec
+  ports:
+  - name: grpc
+    port: 50051
+    targetPort: 50051

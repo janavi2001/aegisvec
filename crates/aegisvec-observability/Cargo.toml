@@ -1,0 +1,16 @@
+[package]
+name = "aegisvec-observability"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+aegisvec-common = { path = "../aegisvec-common" }
+
+metrics = { workspace = true }
+metrics-exporter-prometheus = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+opentelemetry = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]

@@ -1,0 +1,27 @@
+[package]
+name = "aegisvec-server"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "aegisvec-server"
+path = "src/main.rs"
+
+[dependencies]
+aegisvec-common = { path = "../aegisvec-common" }
+aegisvec-storage = { path = "../aegisvec-storage" }
+aegisvec-indexing = { path = "../aegisvec-indexing" }
+aegisvec-query = { path = "../aegisvec-query" }
+aegisvec-observability = { path = "../aegisvec-observability" }
+
+tokio = { workspace = true }
+tonic = { workspace = true }
+prost = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+clap = { workspace = true }
+anyhow = { workspace = true }
+
+[build-dependencies]
+tonic-build = { workspace = true }

@@ -1,0 +1,20 @@
+[package]
+name = "aegisvec-indexing"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+aegisvec-common = { path = "../aegisvec-common" }
+aegisvec-storage = { path = "../aegisvec-storage" }
+
+serde = { workspace = true }
+serde_json = { workspace = true }
+rand = { workspace = true }
+parking_lot = { workspace = true }
+roaring = { workspace = true }
+crossbeam = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+criterion = { workspace = true }

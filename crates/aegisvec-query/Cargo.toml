@@ -1,0 +1,21 @@
+[package]
+name = "aegisvec-query"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+aegisvec-common = { path = "../aegisvec-common" }
+aegisvec-storage = { path = "../aegisvec-storage" }
+aegisvec-indexing = { path = "../aegisvec-indexing" }
+
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+rand = { workspace = true }
+parking_lot = { workspace = true }
+tracing = { workspace = true }
+rusqlite = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3.10"

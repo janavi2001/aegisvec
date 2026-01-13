@@ -1,0 +1,87 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/aegisvec-storage",
+    "crates/aegisvec-indexing",
+    "crates/aegisvec-query",
+    "crates/aegisvec-distributed",
+    "crates/aegisvec-observability",
+    "crates/aegisvec-server",
+    "crates/aegisvec-common",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["AegisVec Team"]
+license = "Apache-2.0"
+repository = "https://github.com/yourusername/aegisvec"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1.38", features = ["full"] }
+tokio-stream = "0.1"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+bincode = "1.3"
+postcard = { version = "1.0", features = ["alloc"] }
+prost = "0.12"
+
+# RPC
+tonic = "0.11"
+tonic-build = "0.11"
+
+# Storage & IO
+memmap2 = "0.9"
+bytes = "1.5"
+crc32fast = "1.4"
+
+# Concurrency
+crossbeam = "0.8"
+crossbeam-channel = "0.5"
+dashmap = "5.5"
+parking_lot = "0.12"
+
+# Bitmaps
+roaring = "0.10"
+
+# SIMD & numerics
+num-traits = "0.2"
+ndarray = "0.15"
+
+# Distributed systems
+raft = "0.7"
+prost-types = "0.12"
+
+# Observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+metrics = "0.22"
+metrics-exporter-prometheus = "0.14"
+opentelemetry = "0.22"
+opentelemetry-otlp = "0.15"
+
+# Testing
+proptest = "1.4"
+quickcheck = "1.0"
+criterion = "0.5"
+
+# Utilities
+thiserror = "1.0"
+anyhow = "1.0"
+rand = "0.8"
+uuid = { version = "1.8", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Database (for telemetry)
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# Config
+config = "0.14"
+clap = { version = "4.5", features = ["derive"] }
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
